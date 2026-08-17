@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://uab2fpiuv0j7"]
+
+[ext_resource type="Script" uid="uid://dcyx8tchhacql" path="res://scenes/quiz_elements/answer_container.gd" id="1_44t84"]
+
+[node name="AnswerContainer" type="HBoxContainer" unique_id=1707895297]
+size_flags_vertical = 0
+script = ExtResource("1_44t84")
+
+[node name="Button" type="Button" parent="." unique_id=317898630]
+layout_mode = 2
+text = "(  )"
+
+[node name="AnswerText" type="RichTextLabel" parent="." unique_id=392301574]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Answer Text"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Image" type="TextureRect" parent="." unique_id=257319996]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+stretch_mode = 4
+
+[connection signal="pressed" from="Button" to="." method="button_pressed"]

@@ -1,0 +1,27 @@
+q=Question from different plaintext file
+Answer
+Other Answer
+!Right Answer
+
+q=True or False question from different plaintext file
+!False # automatically add true as an incorrect answer
+
+q=Question with unreasonable amount of answers
+A
+B
+C
+D
+E
+F
+G
+H
+I
+!Correct
+J
+K
+L
+M
+N
+O
+P
+Q

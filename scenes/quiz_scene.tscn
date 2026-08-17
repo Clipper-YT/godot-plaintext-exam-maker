@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://6r5c07ld7nyd"]
+
+[ext_resource type="Script" uid="uid://bmh81r6x5v5yf" path="res://scenes/quiz_scene.gd" id="1_jfjul"]
+[ext_resource type="Script" uid="uid://bbe5r0rpo7crn" path="res://scripts/background_swapper.gd" id="1_jq671"]
+[ext_resource type="Shader" uid="uid://dy78fj38gr54j" path="res://assets/shaders/earthbound_background.gdshader" id="1_yjr3o"]
+[ext_resource type="Texture2D" uid="uid://45jyqmbnbuyi" path="res://assets/sprites/background_1.png" id="2_vk6e3"]
+[ext_resource type="Texture2D" uid="uid://bnyc7hqws4h2t" path="res://assets/sprites/background_2.png" id="4_ijcxg"]
+[ext_resource type="Texture2D" uid="uid://cgui3j7yondoy" path="res://assets/sprites/background_3.png" id="5_jfjul"]
+[ext_resource type="Texture2D" uid="uid://b3paml2ti7sv7" path="res://assets/sprites/background_4.png" id="6_tkpib"]
+[ext_resource type="PackedScene" uid="uid://uab2fpiuv0j7" path="res://scenes/quiz_elements/answer_container.tscn" id="7_ijcxg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qm688"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.02000000095
+shader_parameter/vertical_oscillation = 0.0
+shader_parameter/scanline_wave_frequency = 13.0000001788144
+shader_parameter/scanline_wave_speed = 4.0000000596048
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.0999999977648
+shader_parameter/hue_strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jq671"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.02000000095
+shader_parameter/vertical_oscillation = 0.070000003325
+shader_parameter/scanline_wave_frequency = 20.0000002831228
+shader_parameter/scanline_wave_speed = 1.0000000149012
+shader_parameter/alternate_direction = false
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.8499999810008
+shader_parameter/hue_strength = 0.0999999977648
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1iyrn"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.010000000475
+shader_parameter/vertical_oscillation = 0.0400000019
+shader_parameter/scanline_wave_frequency = 80.0000011771948
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 4.99999988824
+shader_parameter/hue_strength = 0.01999999955296
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgaly"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.0
+shader_parameter/vertical_oscillation = 0.01
+shader_parameter/scanline_wave_frequency = 10.0000001341108
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = false
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.999999977648
+shader_parameter/hue_strength = 0.11999999731776
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijcxg"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.010000000475
+shader_parameter/vertical_oscillation = 0.06000000285
+shader_parameter/scanline_wave_frequency = 10.0000001341108
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 1.999999955296
+shader_parameter/hue_strength = 0.11999999731776
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_21hr1"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.02000000095
+shader_parameter/vertical_oscillation = 0.030000001425
+shader_parameter/scanline_wave_frequency = 40.0000005811468
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.999999977648
+shader_parameter/hue_strength = 0.11999999731776
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfjul"]
+shader = ExtResource("1_yjr3o")
+shader_parameter/horizontal_oscillation = 0.400000019
+shader_parameter/vertical_oscillation = 0.030000001425
+shader_parameter/scanline_wave_frequency = 80.0000011771948
+shader_parameter/scanline_wave_speed = 1.0000000149012
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.999999977648
+shader_parameter/hue_strength = 0.11999999731776
+
+[node name="QuizScene" type="Control" unique_id=598864773]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jfjul")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=496448176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundSwapper" type="Node2D" parent="." unique_id=1261912686]
+script = ExtResource("1_jq671")
+
+[node name="FunkyBackground1" type="Sprite2D" parent="BackgroundSwapper" unique_id=897838577]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_qm688")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("2_vk6e3")
+centered = false
+
+[node name="FunkyBackground6" type="Sprite2D" parent="BackgroundSwapper" unique_id=1833529218]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_jq671")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("2_vk6e3")
+centered = false
+
+[node name="FunkyBackground2" type="Sprite2D" parent="BackgroundSwapper" unique_id=1539992617]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_1iyrn")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("4_ijcxg")
+centered = false
+
+[node name="FunkyBackground3" type="Sprite2D" parent="BackgroundSwapper" unique_id=352066383]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_xgaly")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("5_jfjul")
+centered = false
+
+[node name="FunkyBackground7" type="Sprite2D" parent="BackgroundSwapper" unique_id=2045298416]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ijcxg")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("5_jfjul")
+centered = false
+
+[node name="FunkyBackground4" type="Sprite2D" parent="BackgroundSwapper" unique_id=1828468073]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_21hr1")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("6_tkpib")
+centered = false
+
+[node name="FunkyBackground5" type="Sprite2D" parent="BackgroundSwapper" unique_id=41390943]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_jfjul")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("6_tkpib")
+centered = false
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=886220065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=943817350]
+layout_mode = 2
+
+[node name="QuestionText" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1945928380]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "QUESTION TEXT GOES HERE: IT MIGHT BE PRETTY LONG TO BE FAIR BUT THAT'S OKAY!!!"
+fit_content = true
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1379616136]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=331066650]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_right = 128
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=376183161]
+layout_mode = 2
+
+[node name="AnswerBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/ScrollContainer" unique_id=1100713344]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AnswerContainer" parent="MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/AnswerBox" unique_id=1707895297 instance=ExtResource("7_ijcxg")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=234429179]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NEXT QUESTION"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="button_pressed"]

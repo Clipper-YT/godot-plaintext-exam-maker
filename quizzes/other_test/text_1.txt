@@ -1,0 +1,13 @@
+q=Which word tranlates to "stop"?
+Choice 1
+Choice 2
+!Choice 3
+Choice 4
+
+q=[img]/images/day_1/question_1.png
+[img]/images/day_1/choice_1.png
+!Choice 2
+[img]/images/day_1/choice_3.png
+
+q=True or False question
+!True

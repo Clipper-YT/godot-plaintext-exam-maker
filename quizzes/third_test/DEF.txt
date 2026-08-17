@@ -1,0 +1,3 @@
+name=Third Test Exam Name
+description=Other Test Exam Description
+author=Other Test Exam Author

@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://0b27c6h62eg4"]
+
+[ext_resource type="Script" uid="uid://bt1uhytrs1pko" path="res://scenes/selection_scene.gd" id="1_d6v3m"]
+[ext_resource type="Script" uid="uid://bbe5r0rpo7crn" path="res://scripts/background_swapper.gd" id="2_34tdr"]
+[ext_resource type="Shader" uid="uid://dy78fj38gr54j" path="res://assets/shaders/earthbound_background.gdshader" id="3_o8v1r"]
+[ext_resource type="Texture2D" uid="uid://45jyqmbnbuyi" path="res://assets/sprites/background_1.png" id="4_l0lqf"]
+[ext_resource type="Texture2D" uid="uid://bnyc7hqws4h2t" path="res://assets/sprites/background_2.png" id="5_jg0j5"]
+[ext_resource type="Texture2D" uid="uid://cgui3j7yondoy" path="res://assets/sprites/background_3.png" id="6_r5vp1"]
+[ext_resource type="Texture2D" uid="uid://b3paml2ti7sv7" path="res://assets/sprites/background_4.png" id="7_7a7xj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8sq3x"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.02000000095
+shader_parameter/vertical_oscillation = 0.0
+shader_parameter/scanline_wave_frequency = 13.0000001788144
+shader_parameter/scanline_wave_speed = 4.0000000596048
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.0999999977648
+shader_parameter/hue_strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qcckp"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.02000000095
+shader_parameter/vertical_oscillation = 0.070000003325
+shader_parameter/scanline_wave_frequency = 20.0000002831228
+shader_parameter/scanline_wave_speed = 1.0000000149012
+shader_parameter/alternate_direction = false
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.8499999810008
+shader_parameter/hue_strength = 0.0999999977648
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_254fl"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.010000000475
+shader_parameter/vertical_oscillation = 0.0400000019
+shader_parameter/scanline_wave_frequency = 80.0000011771948
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 4.99999988824
+shader_parameter/hue_strength = 0.01999999955296
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlonm"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.0
+shader_parameter/vertical_oscillation = 0.01
+shader_parameter/scanline_wave_frequency = 10.0000001341108
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = false
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.999999977648
+shader_parameter/hue_strength = 0.11999999731776
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rp55d"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.010000000475
+shader_parameter/vertical_oscillation = 0.06000000285
+shader_parameter/scanline_wave_frequency = 10.0000001341108
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 1.999999955296
+shader_parameter/hue_strength = 0.11999999731776
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_le507"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.02000000095
+shader_parameter/vertical_oscillation = 0.030000001425
+shader_parameter/scanline_wave_frequency = 40.0000005811468
+shader_parameter/scanline_wave_speed = 3.0000000447036
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.999999977648
+shader_parameter/hue_strength = 0.11999999731776
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3b02"]
+shader = ExtResource("3_o8v1r")
+shader_parameter/horizontal_oscillation = 0.400000019
+shader_parameter/vertical_oscillation = 0.030000001425
+shader_parameter/scanline_wave_frequency = 80.0000011771948
+shader_parameter/scanline_wave_speed = 1.0000000149012
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1152, 648)
+shader_parameter/hue_shift_speed = 0.999999977648
+shader_parameter/hue_strength = 0.11999999731776
+
+[node name="SelectionScene" type="Control" unique_id=687178457]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d6v3m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1274435027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundSwapper" type="Node2D" parent="." unique_id=1540567895]
+script = ExtResource("2_34tdr")
+
+[node name="FunkyBackground1" type="Sprite2D" parent="BackgroundSwapper" unique_id=154359431]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_8sq3x")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("4_l0lqf")
+centered = false
+
+[node name="FunkyBackground6" type="Sprite2D" parent="BackgroundSwapper" unique_id=1763822373]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_qcckp")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("4_l0lqf")
+centered = false
+
+[node name="FunkyBackground2" type="Sprite2D" parent="BackgroundSwapper" unique_id=812087840]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_254fl")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("5_jg0j5")
+centered = false
+
+[node name="FunkyBackground3" type="Sprite2D" parent="BackgroundSwapper" unique_id=2045872284]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_wlonm")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("6_r5vp1")
+centered = false
+
+[node name="FunkyBackground7" type="Sprite2D" parent="BackgroundSwapper" unique_id=1234598006]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_rp55d")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("6_r5vp1")
+centered = false
+
+[node name="FunkyBackground4" type="Sprite2D" parent="BackgroundSwapper" unique_id=431245278]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_le507")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("7_7a7xj")
+centered = false
+
+[node name="FunkyBackground5" type="Sprite2D" parent="BackgroundSwapper" unique_id=393505600]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_x3b02")
+scale = Vector2(4.5, 2.53125)
+texture = ExtResource("7_7a7xj")
+centered = false
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1451065657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2019345817]
+layout_mode = 2
